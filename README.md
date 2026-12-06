@@ -209,14 +209,13 @@ This is a student project. Improvements and suggestions are welcome. Keep the fr
 For project questions or feedback, replace this placeholder with your contact information:
 
 ```text
-[Your email address]
+syedriamulhaqgmail.com
 ```
 
 ## Author
 
-**[Your Name]**  
-**[Your Roll or Student ID]**  
-**[Course Name]**  
-*Department of [Department Name]*  
-*[Institution Name]*  
+**Syed Riamul Haq**  
+**2320463**    
+*Department of CSE*  
+*University of Brahmanbaria*  
 **Year:** 2026
