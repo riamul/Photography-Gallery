@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /users/{userId} {
+      // Profiles are private. Photo cards include their author's public username.
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.username is string
+                    && request.resource.data.usernameLowercase is string;
+      allow update: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.username == resource.data.username
+                    && request.resource.data.usernameLowercase == resource.data.usernameLowercase;
+      allow delete: if false;
+    }
+
+    // One document per lowercase username prevents duplicate usernames.
+    match /usernames/{username} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+                    && !exists(/databases/$(database)/documents/usernames/$(username))
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.username == username;
+      allow update, delete: if false;
+    }
+
+    match /photos/{photoId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.username is string
+                    && request.resource.data.photoTitle is string
+                    && request.resource.data.photoTitle.size() >= 2
+                    && request.resource.data.photoTitle.size() <= 60
+                    && request.resource.data.category is string
+                    && request.resource.data.category.size() >= 2
+                    && request.resource.data.category.size() <= 30
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() >= 10
+                    && request.resource.data.description.size() <= 1024
+                    && request.resource.data.photoBase64 is string
+                    && request.resource.data.photoBase64.size() <= 500000;
+      allow update: if signedIn()
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.username == resource.data.username
+                    && request.resource.data.photoTitle is string
+                    && request.resource.data.photoTitle.size() >= 2
+                    && request.resource.data.photoTitle.size() <= 60
+                    && request.resource.data.category is string
+                    && request.resource.data.category.size() >= 2
+                    && request.resource.data.category.size() <= 30
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() >= 10
+                    && request.resource.data.description.size() <= 1024
+                    && request.resource.data.photoBase64 is string
+                    && request.resource.data.photoBase64.size() <= 500000;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

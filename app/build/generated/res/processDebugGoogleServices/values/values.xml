@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">365169096824</string>
+    <string name="google_api_key" translatable="false">AIzaSyDoVF8PV9KOGAL6pLtluWVwf7fE561I42c</string>
+    <string name="google_app_id" translatable="false">1:365169096824:android:f7b883958f28b94101958d</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDoVF8PV9KOGAL6pLtluWVwf7fE561I42c</string>
+    <string name="google_storage_bucket" translatable="false">photography-gallery-5cff8.firebasestorage.app</string>
+    <string name="project_id" translatable="false">photography-gallery-5cff8</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/loginFragment">
+
+    <fragment android:id="@+id/loginFragment" android:name="com.photographygallery.app.ui.LoginFragment" android:label="Sign in">
+        <action android:id="@+id/action_loginFragment_to_registerFragment" app:destination="@id/registerFragment" />
+    </fragment>
+    <fragment android:id="@+id/registerFragment" android:name="com.photographygallery.app.ui.RegisterFragment" android:label="Create account" />
+    <fragment android:id="@+id/feedFragment" android:name="com.photographygallery.app.ui.FeedFragment" android:label="Photography Gallery" />
+    <fragment android:id="@+id/createPhotoFragment" android:name="com.photographygallery.app.ui.CreatePhotoFragment" android:label="Add a photo" />
+    <fragment android:id="@+id/myPhotosFragment" android:name="com.photographygallery.app.ui.MyPhotosFragment" android:label="My photos" />
+    <fragment android:id="@+id/changePasswordFragment" android:name="com.photographygallery.app.ui.ChangePasswordFragment" android:label="Change password" />
+</navigation>
